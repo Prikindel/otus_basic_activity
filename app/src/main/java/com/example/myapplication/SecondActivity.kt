@@ -7,6 +7,7 @@ import android.os.Build
 import android.os.Bundle
 import android.util.Log
 import android.widget.Button
+import android.widget.EditText
 import android.widget.TextView
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.content.IntentCompat
@@ -23,20 +24,39 @@ class SecondActivity : AppCompatActivity() {
         setContentView(R.layout.activity_second)
         Log.i(TAG, "call onCreate second")
 
-        val value1 = intent.extras?.getString(KEY1)
-        val value2 = intent.extras?.getInt(KEY2, 111)
+//        val value1 = intent.extras?.getString(KEY1)
+//        val value2 = intent.extras?.getInt(KEY2, 111)
 //        val value3 = intent.extras?.getSerializable(KEY3) as People
 //        val value3 = intent.extras?.getParcelable<People>(KEY3) as People
-        val value3: People? = IntentCompat.getParcelableExtra(intent, KEY3, People::class.java)
+//        val value3: People? = IntentCompat.getParcelableExtra(intent, KEY3, People::class.java)
+        val people = intent.extras?.getParcelable<People>(ContractSecondActivity.KEY_PEOPLE)
 
-        findViewById<TextView>(R.id.text).text = "$value1 $value2\n" +
-                "$value3"
+        findViewById<TextView>(R.id.text).text = //"$value1 $value2\n" +
+                "${people?.name} ${people?.age}"
 
         button = findViewById(R.id.button2)
         button?.setOnClickListener {
             val intent = Intent(this, MainActivity::class.java)
             startActivity(intent)
         }
+
+        findViewById<Button>(R.id.back)?.setOnClickListener {
+            val result = findViewById<EditText>(R.id.result_info_et).text.toString()
+
+            if (result.isNotBlank()) {
+                val intent = Intent().putExtra(RESULT_KEY, result)
+//                val intent = Intent().putExtra(ContractSecondActivity.RESULT_KEY, result)
+                setResult(RESULT_OK, intent)
+            } else {
+                setResult(RESULT_CANCELED)
+            }
+            finish()
+        }
+    }
+
+    override fun onBackPressed() {
+        super.onBackPressed()
+        setResult(RESULT_CANCELED)
     }
 
     override fun onRestart() {

@@ -9,7 +9,7 @@ data class People(
     val name: String,
     val age: Int,
     val address: Address,
-    val list: List<Name> = listOf(Name("First"), Name("Second"))
+    val list: List<Name> = emptyList()//listOf(Name("First"), Name("Second"))
 ) : Parcelable
 
 @Parcelize
