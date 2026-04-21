@@ -6,6 +6,7 @@ import android.content.Intent
 import android.os.Bundle
 import android.util.Log
 import android.widget.Button
+import android.widget.EditText
 import android.widget.TextView
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.content.IntentCompat
@@ -33,8 +34,15 @@ class SecondActivity : AppCompatActivity() {
 
         button = findViewById(R.id.button2)
         button?.setOnClickListener {
-            val intent = Intent(this, MainActivity::class.java)
-            startActivity(intent)
+//            val intent = Intent(this, MainActivity::class.java)
+//            startActivity(intent)
+            val result = findViewById<EditText>(R.id.result_info_et).text.toString()
+            if (result.isNotBlank()) {
+                setResult(RESULT_OK, Intent().putExtra(RESULT_KEY, result))
+            } else {
+                setResult(RESULT_CANCELED)
+            }
+            finish()
         }
     }
 
@@ -42,15 +50,20 @@ class SecondActivity : AppCompatActivity() {
         private const val KEY1 = "key1"
         private const val KEY2 = "key2"
         private const val KEY3 = "key3"
+        const val RESULT_KEY = "result_key"
 
         fun newIntent(
             context: Context,
             number: Int,
             name: String,
-            people: People
         ): Intent = Intent(context, SecondActivity::class.java)
             .putExtra(KEY1, number)
             .putExtra(KEY2, name)
+
+        fun newIntent(
+            context: Context,
+            people: People
+        ): Intent = Intent(context, SecondActivity::class.java)
             .putExtra(KEY3, people)
     }
 }

@@ -9,8 +9,8 @@ import java.io.Serializable
 data class People(
     val name: String,
     val age: Int,
-    val address: Address,
-    val list: List<Name> = listOf(Name("One"), Name("Two"))
+//    val address: Address,
+//    val list: List<Name> = listOf(Name("One"), Name("Two"))
 ) : Parcelable
 
 @Parcelize
