@@ -1,13 +1,9 @@
 package com.example.myapplication
 
-import android.content.Context
 import android.content.Intent
 import android.net.Uri
 import androidx.appcompat.app.AppCompatActivity
 import android.os.Bundle
-import android.util.Log
-import android.view.View
-import android.view.View.OnClickListener
 import android.widget.Button
 
 const val TAG = "TAG"
@@ -15,7 +11,7 @@ const val KEY1 = "key1"
 const val KEY2 = "key2"
 const val KEY3 = "key3"
 
-class MainActivity : AppCompatActivity() {
+class MainActivityOld : AppCompatActivity() {
 
     private var button: Button? = null
 

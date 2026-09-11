@@ -7,7 +7,6 @@ import android.util.Log
 import android.widget.Button
 import android.widget.TextView
 import androidx.appcompat.app.AppCompatActivity
-import androidx.core.content.ContextCompat
 
 class SecondActivity : AppCompatActivity() {
 
@@ -32,39 +31,8 @@ class SecondActivity : AppCompatActivity() {
 
         button = findViewById(R.id.button2)
         button?.setOnClickListener {
-            val intent = Intent(this, MainActivity::class.java)
+            val intent = Intent(this, StartActivity::class.java)
             startActivity(intent)
         }
-//        finish()
-    }
-
-    override fun onRestart() {
-        super.onRestart()
-        Log.i(TAG, "call onRestart second")
-    }
-
-    override fun onStart() {
-        super.onStart()
-        Log.i(TAG, "call onStart second")
-    }
-
-    override fun onResume() {
-        super.onResume()
-        Log.i(TAG, "call onResume second")
-    }
-
-    override fun onPause() {
-        super.onPause()
-        Log.i(TAG, "call onPause second")
-    }
-
-    override fun onStop() {
-        super.onStop()
-        Log.i(TAG, "call onStop second")
-    }
-
-    override fun onDestroy() {
-        super.onDestroy()
-        Log.i(TAG, "call onDestroy second")
     }
 }
