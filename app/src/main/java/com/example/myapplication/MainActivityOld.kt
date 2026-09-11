@@ -4,12 +4,16 @@ import android.content.Intent
 import android.net.Uri
 import androidx.appcompat.app.AppCompatActivity
 import android.os.Bundle
+import android.util.Log
 import android.widget.Button
+import android.widget.Toast
 
 const val TAG = "TAG"
 const val KEY1 = "key1"
 const val KEY2 = "key2"
 const val KEY3 = "key3"
+const val APP_KEY = 123
+const val APP_KEY_2 = 124
 
 class MainActivityOld : AppCompatActivity() {
 
@@ -21,7 +25,7 @@ class MainActivityOld : AppCompatActivity() {
         button = findViewById(R.id.button)
         button?.setOnClickListener {
             val intent = openSecondIntent()
-            startActivity(intent)
+            startActivityForResult(intent, APP_KEY)
         }
     }
 
@@ -31,27 +35,45 @@ class MainActivityOld : AppCompatActivity() {
         putExtra(KEY3, People("Maksim", 18))
     }
 
-    fun openBrowser() = Intent(
-        Intent.ACTION_VIEW,
-        Uri.parse("https://otus.ru")
-    )
+    override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {
+        super.onActivityResult(requestCode, resultCode, data)
 
-    fun openTel(): Intent {
-        val intent = Intent(
-            Intent.ACTION_DIAL,
-            Uri.parse("qr:89991234567")
-        )
-        return intent
+//        Log.i("TAG", "requestCode $requestCode, resultCode $resultCode, data $data")
+
+        when (requestCode) {
+            APP_KEY -> procesResultSecondActivity(resultCode, data)
+            APP_KEY_2 -> procesResultSecondActivityTwo(resultCode, data)
+        }
     }
 
-    fun openMail() = Intent(
-        Intent.ACTION_SENDTO,
-        Uri.parse("mailto:android@otus.ru")
-    )
+    private fun procesResultSecondActivity(resultCode: Int, data: Intent?) {
+        when (resultCode) {
+            RESULT_OK -> {
+                val result = data?.getStringExtra(SecondActivity.RESULT_KEY)
+                Toast.makeText(this, result, Toast.LENGTH_SHORT).show()
+            }
+            RESULT_CANCELED -> {
+                Toast.makeText(this, "Canceled", Toast.LENGTH_SHORT).show()
+            }
+            else -> {
+                Toast.makeText(this, "Error", Toast.LENGTH_SHORT).show()
+            }
+        }
+    }
 
-    fun openMap() = Intent(
-        Intent.ACTION_VIEW,
-        Uri.parse("geo:0,0?q=bar")
-    ).setPackage("com.google.android.apps.maps")
+    private fun procesResultSecondActivityTwo(resultCode: Int, data: Intent?) {
+        when (resultCode) {
+            RESULT_OK -> {
+                val result = data?.getStringExtra(SecondActivity.RESULT_KEY) ?: "null"
+                Toast.makeText(this, result, Toast.LENGTH_SHORT).show()
+            }
+            RESULT_CANCELED -> {
+                Toast.makeText(this, "Canceled", Toast.LENGTH_SHORT).show()
+            }
+            else -> {
+                Toast.makeText(this, "Error", Toast.LENGTH_SHORT).show()
+            }
+        }
+    }
 
 }

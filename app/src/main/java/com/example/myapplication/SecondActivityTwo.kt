@@ -11,12 +11,12 @@ class SecondActivityTwo : AppCompatActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        setContentView(R.layout.activity_second)
+        setContentView(R.layout.activity_second_two)
 
         button = findViewById(R.id.button2)
         button?.setOnClickListener {
-            val intent = Intent(this, StartActivity::class.java)
-            startActivity(intent)
+            setResult(RESULT_OK)
+            finish()
         }
     }
 }
